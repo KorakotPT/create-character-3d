@@ -1,0 +1,40 @@
+[gd_scene load_steps=8 format=3 uid="uid://c7slbdxhk3qqt"]
+
+[ext_resource type="PackedScene" uid="uid://oc3efnwqiuly" path="res://Assets/Walking.tscn" id="1_5hfv0"]
+[ext_resource type="Script" uid="uid://rwuoagci3guq" path="res://demo.gd" id="1_6bw2v"]
+[ext_resource type="PackedScene" uid="uid://3crw2p3dfjd5" path="res://Assets/Run.tscn" id="1_c6xj6"]
+[ext_resource type="PackedScene" uid="uid://d0eyirhoo3djv" path="res://Assets/die.tscn" id="3_6bw2v"]
+[ext_resource type="PackedScene" uid="uid://dh00p737567cf" path="res://Assets/Mutant Jumping.tscn" id="4_kem5a"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6bw2v"]
+albedo_color = Color(0.598305, 1, 0.462773, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kem5a"]
+material = SubResource("StandardMaterial3D_6bw2v")
+size = Vector3(60, 2, 60)
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_6bw2v")
+
+[node name="Run" parent="." instance=ExtResource("1_c6xj6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="Walking" parent="." instance=ExtResource("1_5hfv0")]
+
+[node name="Flying Back Death" parent="." instance=ExtResource("3_6bw2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+
+[node name="Mutant Jumping" parent="." instance=ExtResource("4_kem5a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.79042, 4, 10.2352)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 0.258819, 0.965926, 0, -0.965926, 0.258819, 0, 13.1745, 0)
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("BoxMesh_kem5a")
